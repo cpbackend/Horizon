@@ -1,4 +1,4 @@
-﻿{
+{
     "ai":  {
                "provider":  "openai",
                "model":  "DeepSeek-V4.1-Flash",
