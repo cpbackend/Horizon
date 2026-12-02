@@ -1,7 +1,7 @@
 {
     "ai":  {
                "provider":  "openai",
-               "model":  "GLM-5.3",
+               "model":  "GLM-5.3-Flash",
                "api_key_env":  "SCNET_API_KEY",
                "base_url":  "https://api.scnet.cn/api/llm/v1",
                "temperature":  0.3,
