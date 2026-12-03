@@ -127,6 +127,15 @@ class StorageManager:
 
         _atomic_write_text(filepath, markdown)
 
+        # Best-effort mirror into Postgres (enabled when DATABASE_URL is set).
+        # Imported lazily so file-only installs do not need psycopg.
+        try:
+            from .pg_mirror import mirror_daily_summary
+
+            mirror_daily_summary(date, language, markdown, source="file")
+        except Exception:  # noqa: BLE001 - mirror must never break the run
+            pass
+
         return filepath
 
     def load_subscribers(self) -> list:
